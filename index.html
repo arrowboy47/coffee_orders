@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AK's Coffee</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>" />
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────────────── -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="AK's Coffee home">
+        <img class="logo-img" src="images/logo.png" alt="AK's Coffee"
+             onerror="this.style.display='none';this.nextElementSibling.removeAttribute('hidden')" />
+        <span class="logo-name" hidden>AK's Coffee</span>
+      </a>
+
+      <button class="cart-toggle" id="cartToggle" aria-label="View your order" aria-haspopup="true">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span class="cart-badge" id="cartCount" hidden aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Hero ────────────────────────────────────────────── -->
+  <section class="hero" aria-label="Welcome">
+    <h2 class="hero-greeting" id="greeting">
+      Good morning
+      <span class="hero-greeting-emoji" aria-hidden="true"> ☀️</span>
+    </h2>
+    <p class="hero-sub">Order anything you want&hearts;</p>
+  </section>
+
+  <!-- ── Category Tabs ───────────────────────────────────── -->
+  <nav class="categories" aria-label="Menu categories">
+    <ul class="category-list" id="categoryTabs" role="list"></ul>
+  </nav>
+
+  <!-- ── Menu ────────────────────────────────────────────── -->
+  <main class="menu-section" aria-label="Menu">
+    <div class="menu-grid" id="menuGrid"></div>
+  </main>
+
+  <!-- ── Cart overlay + drawer ───────────────────────────── -->
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Your order" aria-hidden="true">
+    <div class="cart-head">
+      <h2>Your Order</h2>
+      <button class="close-btn" id="closeCart" aria-label="Close order">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems" aria-live="polite"></div>
+
+    <div class="cart-foot">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn" disabled>
+        Place Order ✨
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Order Confirmation ──────────────────────────────── -->
+  <div class="order-overlay" id="orderOverlay" role="dialog" aria-modal="true" aria-label="Order confirmed" aria-hidden="true">
+    <div class="order-card">
+      <div class="order-cup" aria-hidden="true">☕</div>
+      <div class="steam" aria-hidden="true">
+        <div class="steam-wisp"></div>
+        <div class="steam-wisp"></div>
+        <div class="steam-wisp"></div>
+      </div>
+      <h2 class="order-title">Order received!</h2>
+      <p class="order-ready">Your order will be ready soon ✨</p>
+      <button class="back-btn" id="closeOrder">Back to Menu</button>
+    </div>
+  </div>
+
+  <!-- ── Ingredient Modal ───────────────────────────────── -->
+  <div class="ingredient-overlay" id="ingredientOverlay" role="dialog" aria-modal="true" aria-label="Ingredients" aria-hidden="true">
+    <div class="ingredient-card">
+      <div class="ingredient-head">
+        <h2 id="ingredientTitle"></h2>
+        <button class="close-btn" id="closeIngredients" aria-label="Close ingredients">✕</button>
+      </div>
+      <ul class="ingredient-list" id="ingredientList" aria-label="Ingredient list"></ul>
+    </div>
+  </div>
+
+  <!-- ── Birthday Overlay ──────────────────────────────── -->
+  <div class="birthday-overlay" id="birthdayOverlay" role="dialog" aria-modal="true" aria-label="Happy Birthday" aria-hidden="true">
+    <div class="confetti-container" id="confettiContainer" aria-hidden="true"></div>
+    <div class="birthday-card">
+      <div class="birthday-emoji" aria-hidden="true">🎂</div>
+      <h2>Happy Birthday, Dia! 🎉</h2>
+      <p>Here's to another year of great coffee ☕</p>
+      <button class="back-btn" id="closeBirthday">Thank you! 🫶</button>
+    </div>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p class="footer-text">feel free to request new items <span aria-hidden="true">:)</span></p>
+    <p class="footer-credit">Aiden Inc 2026</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
